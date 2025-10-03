@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>To-Do List App</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #06b6d4;
+      --white: #f8fafc;
+      --muted: #94a3b8;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .app {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      width: 350px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      text-align: center;
+      color: var(--accent);
+    }
+    .input-section {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+    button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      background: rgba(255,255,255,0.05);
+      margin-bottom: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    li.completed {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .actions button {
+      margin-left: 6px;
+      font-size: 12px;
+      padding: 4px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>My To-Do List</h1>
+    <div class="input-section">
+      <input id="taskInput" type="text" placeholder="Add new task...">
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+
+    function addTask(){
+      const taskText = taskInput.value.trim();
+      if(taskText === "") return;
+
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${taskText}</span>
+        <div class="actions">
+          <button onclick="toggleComplete(this)">✔</button>
+          <button onclick="deleteTask(this)">✖</button>
+        </div>`;
+
+      taskList.appendChild(li);
+      taskInput.value = "";
+    }
+
+    function toggleComplete(btn){
+      const li = btn.closest("li");
+      li.classList.toggle("completed");
+    }
+
+    function deleteTask(btn){
+      const li = btn.closest("li");
+      li.remove();
+    }
+  </script>
+</body>
+</html>
